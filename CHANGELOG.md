@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- `package.json` no longer states `aspects` for its source, a key nothing reads.
+
 ## 0.1.4
 
 - The tile's mark on the Plugins page is the signed drawing.

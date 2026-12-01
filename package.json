@@ -1,6 +1,6 @@
 {
   "name": "@comchatx/cx-s3-storage",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Stores your images in your own bucket, with links for listings.",
   "license": "MIT",
   "author": "ComChatX",
@@ -58,7 +58,6 @@
     "source": {
       "name": "s3-storage",
       "help": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html",
-      "aspects": {},
       "fields": {
         "endpoint": {
           "label": {
