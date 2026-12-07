@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- Templates the Plugins page draws under Try it: `main-images`, `bucket-tidy` in `prompts/`, each one task in the seller's words, its Chinese in `comchatx.prompts`.
+
 ## 0.1.5
 
 - `package.json` no longer states `aspects` for its source, a key nothing reads.

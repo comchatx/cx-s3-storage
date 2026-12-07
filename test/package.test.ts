@@ -7,13 +7,13 @@ import { DefaultResourceLoader, SettingsManager } from "@earendil-works/pi-codin
 import { afterEach, expect, it } from "vitest";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const manifest = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { pi: unknown; files: unknown; comchatx: { skills: Record<string, unknown> } };
+const manifest = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { pi: unknown; files: unknown; comchatx: { skills: Record<string, unknown>; prompts: Record<string, { zh: string }> } };
 const scratches: string[] = [];
 afterEach(() => { for (const scratch of scratches.splice(0)) rmSync(scratch, { recursive: true, force: true }); });
 
 const walk = (directory: string): string[] => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(join(directory, entry.name)) : [join(directory, entry.name)]));
 
-it("the pinned pi lists the package's skills as its manifest names them, with nothing it could not read, and no templates", async () => {
+it("the pinned pi lists the package's skills as its manifest names them, and its templates, with nothing it could not read", async () => {
   const home = mkdtempSync(join(tmpdir(), "pi-package-"));
   scratches.push(home);
   const agentDir = join(home, "agent");
@@ -24,22 +24,28 @@ it("the pinned pi lists the package's skills as its manifest names them, with no
   await loader.reload();
   const { skills, diagnostics } = loader.getSkills();
   expect(diagnostics).toEqual([]);
-  expect(manifest.pi).toEqual({ skills: ["./skills"] });
+  expect(manifest.pi).toEqual({ skills: ["./skills"], prompts: ["./prompts"] });
   // The Plugins page names a package's skills from its `comchatx` field alone.
   expect(skills.map((skill) => skill.name).sort()).toEqual(Object.keys(manifest.comchatx.skills).sort());
   for (const skill of skills) expect(skill.description.trim(), skill.name).not.toBe("");
+  // Try it puts a template's description in the box, in Chinese from the `comchatx` field: it is the template's own sentence, which `/<name>` sends.
   const { prompts, diagnostics: unread } = loader.getPrompts();
-  expect([prompts, unread]).toEqual([[], []]);
+  expect(unread).toEqual([]);
+  expect(prompts.map((prompt) => prompt.name).sort()).toEqual(Object.keys(manifest.comchatx.prompts).sort());
+  for (const prompt of prompts) {
+    expect(prompt.content.trim(), prompt.name).toBe(`${prompt.description} $@`);
+    expect(manifest.comchatx.prompts[prompt.name]?.zh, prompt.name).toMatch(/[一-鿿]/);
+  }
 });
 
-it("ships its skills, its READMEs and its license, and nothing else", () => {
+it("ships its skills, its templates, its READMEs and its license, and nothing else", () => {
   type Packed = { files: { path: string }[] };
   // npm 11 answers a list of packs and npm 12 an object keyed by the package's name.
   const answer = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: ROOT, encoding: "utf8" })) as Packed[] | Record<string, Packed>;
   const packed = Array.isArray(answer) ? answer : Object.values(answer);
-  const shipped = ["skills"].flatMap((directory) => walk(join(ROOT, directory)).map((path) => relative(ROOT, path)));
+  const shipped = ["skills", "prompts"].flatMap((directory) => walk(join(ROOT, directory)).map((path) => relative(ROOT, path)));
   expect(packed[0]!.files.map((file) => file.path).sort()).toEqual(["LICENSE", "README.md", "README.zh-CN.md", "package.json", ...shipped].sort());
-  expect(manifest.files).toEqual(["skills", "README.zh-CN.md"]);
+  expect(manifest.files).toEqual(["skills", "prompts", "README.zh-CN.md"]);
 });
 
 it("words each of the six fields the gate's manifest declares with a label in both languages, and a help line in both where it has one", () => {
