@@ -1,6 +1,6 @@
 {
   "name": "@comchatx/cx-s3-storage",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Stores your images in your own bucket, with links for listings.",
   "license": "MIT",
   "author": "ComChatX",
@@ -17,10 +17,14 @@
   "pi": {
     "skills": [
       "./skills"
+    ],
+    "prompts": [
+      "./prompts"
     ]
   },
   "files": [
     "skills",
+    "prompts",
     "README.zh-CN.md"
   ],
   "scripts": {
@@ -53,6 +57,14 @@
       "s3": {
         "zh": "读写存储桶里的文件，给出图片等文件的公开地址。",
         "en": "Reads and writes files in your bucket, and gives a file's public address."
+      }
+    },
+    "prompts": {
+      "main-images": {
+        "zh": "把我发来的商品图按 SKU 命名存进存储桶，确认每个链接都能打开，列出来用作亚马逊主图。"
+      },
+      "bucket-tidy": {
+        "zh": "整理存储桶：每个文件夹有多少文件、占多少空间，哪些图片存了两份，再按商品给出更清楚的文件夹安排。"
       }
     },
     "source": {

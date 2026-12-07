@@ -13,8 +13,8 @@ A [pi](https://pi.dev) package that lets cx reach the seller's own S3-compatible
 
 `npm run typecheck` and `npm test`. `test/package.test.ts`:
 
-- the pinned pi lists the skills the `comchatx` field names, with no diagnostic and no template;
-- the package ships its skills, its READMEs and its licence, and nothing else;
+- the pinned pi lists the skills the `comchatx` field names, and the templates its `comchatx.prompts` names, each in Chinese there, each sending its own description, with no diagnostic;
+- the package ships its skills, its templates, its READMEs and its licence, and nothing else;
 - each of the six fields has a label in both languages, and a help line in both where it has one;
 - the card's line, the `about` and the settings labels are the signed words, and the READMEs have no title.
 
