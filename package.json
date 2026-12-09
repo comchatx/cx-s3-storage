@@ -1,6 +1,6 @@
 {
   "name": "@comchatx/cx-s3-storage",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Stores your images in your own bucket, with links for listings.",
   "license": "MIT",
   "author": "ComChatX",
@@ -35,22 +35,7 @@
     "name": "S3 File Storage",
     "nameZh": "S3 文件存储",
     "about": "把商品图片存进你自己的存储桶，生成 listing 用的链接。",
-    "mark": {
-      "draw": [
-        {
-          "d": "M3.7 8.5c0-1.45 3.7-2.6 8.3-2.6s8.3 1.15 8.3 2.6-3.7 2.6-8.3 2.6-8.3-1.15-8.3-2.6zM5.7 8.5c0 .8 2.8 1.5 6.3 1.5s6.3-.7 6.3-1.5-2.8-1.5-6.3-1.5-6.3.7-6.3 1.5z",
-          "rule": "evenodd"
-        },
-        {
-          "d": "M3.9 11c1.9 1 4.8 1.6 8.1 1.6s6.2-.6 8.1-1.6l-1.6 8.6c-.3 1.5-3 2.6-6.5 2.6s-6.2-1.1-6.5-2.6z",
-          "rule": "evenodd"
-        },
-        {
-          "d": "M4.4 8.2C5 4.6 8.2 2.6 12 2.6s7 2 7.6 5.6",
-          "width": 1.6
-        }
-      ]
-    },
+    "mark": {"cx":[{"x":7.744,"y":16.256,"size":22.216}],"on":"cx","draw":[{"d":"M10.8 4.3A6.8 2.4 0 1 0 24.4 4.3A6.8 2.4 0 1 0 10.8 4.3ZM11.5 4.3L23.7 4.3L21.9 12.6A4.3 1 0 0 1 13.3 12.6Z","rule":"evenodd"},{"d":"M12.3 4.3A5.3 0.75 0 1 0 22.9 4.3A5.3 0.75 0 1 0 12.3 4.3Z","cut":true},{"d":"M11.7 4.1A5.9 4.7 0 0 1 23.5 4.1","width":1.5}]},
     "section": "data",
     "order": 22,
     "skills": {
